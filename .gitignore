@@ -1,0 +1,16 @@
+.env
+.venv/
+data/
+__pycache__/
+*.wav
+*.mp3
+*.m4a
+*.webm
+.ipynb_checkpoints/
+.venvs/
+writeup/*.aux
+writeup/*.log
+writeup/*.out
+writeup_overleaf.zip
+data/models/
+deliverables/

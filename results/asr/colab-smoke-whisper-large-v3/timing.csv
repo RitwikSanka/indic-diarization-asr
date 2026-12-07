@@ -1,0 +1,9 @@
+clip,audio_sec,compute_sec,status
+NLgHpYyf5bY_313_383,70.0,0.0,failed: TypeError: open() got an unexpected keyword argument 'metadata_errors'
+TU3M6wSQV_g_99_171,72.0,0.0,failed: TypeError: open() got an unexpected keyword argument 'metadata_errors'
+NLgHpYyf5bY_313_383,70.0,0.5,failed: RuntimeError: Library libcublas.so.12 is not found or cannot be loaded
+TU3M6wSQV_g_99_171,72.0,0.3,failed: RuntimeError: Library libcublas.so.12 is not found or cannot be loaded
+NLgHpYyf5bY_313_383,70.0,0.5,failed: RuntimeError: Library libcublas.so.12 is not found or cannot be loaded
+TU3M6wSQV_g_99_171,72.0,0.4,failed: RuntimeError: Library libcublas.so.12 is not found or cannot be loaded
+NLgHpYyf5bY_313_383,70.0,53.2,"ok, lang hi, 228 words"
+TU3M6wSQV_g_99_171,72.0,40.5,"ok, lang te, 69 words"

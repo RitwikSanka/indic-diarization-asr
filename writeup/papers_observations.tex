@@ -1,0 +1,61 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{enumitem,booktabs,tabularx,array}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,leftmargin=1.2em}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\title{\vspace{-1.2cm}Papers and Ideas Behind the Approach,\\ and Multilingual / Indic-Specific Observations}
+\author{Ritwik Sanka}
+\date{Sarvam Assignment, December 2026}
+\begin{document}
+\maketitle
+\vspace{-0.6cm}
+
+\section{Papers and ideas, and how each informed the approach}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{5.2cm}Y}
+\toprule
+Work & How it informed the approach \\
+\midrule
+\multicolumn{2}{l}{\textbf{Diarization}} \\
+pyannote.audio (Bredin et al., ICASSP 2020); pyannote community-1 (2025) & Main open diarization baseline; its segmentation model handles overlapping speakers. \\
+Sortformer (Park et al., arXiv:2409.06656, 2024); Streaming Sortformer 4spk-v2 (NVIDIA, 2025) & A genuinely different, end-to-end diarizer; its 4-speaker limit was measured directly (DER 34.5\% on clips with 5+ speakers). \\
+DiariZen (BUT Speech@FIT, 2024--2025) & Strongest open diarizer on recent benchmarks; run on Colab on the 53-clip subset, it was the best single diarizer on the test clips and is part of the final four-way fusion. \\
+IndicDiarBench / Anuvani-Diarization (Fernandes and Choudhary, arXiv:2610.20327, 2026) & Indian-language diarization benchmark with in-the-wild YouTube conversations. Its finding that human references are segmented per \emph{utterance} (short pauses are not boundaries) motivated the pause-merging step. \\
+Benchmarking Diarization Models (Lanzend\"orfer et al., arXiv:2509.26177, 2025) & Missed speech and speaker confusion at high speaker counts are the dominant errors; scoring protocol (pyannote.metrics, overlap scored). \\
+DOVER-Lap (Raj et al., IEEE SLT 2021, arXiv:2011.01997) & Overlap-aware fusion of several diarization outputs; used to combine four diarizers (the largest diarization gain). \\
+Bengali long-form diarization (Jahan et al., arXiv:2603.03158, 2026) & Post-processing (merging same-speaker segments across short silences, removing A-B-A flips) as cheap, effective fixes; the flip-removal idea was tested and not adopted. \\
+DISPLACE challenges (2023; arXiv:2406.09494, 2024) & Context: diarization of code-mixed Indian conversations remains hard for current systems. \\
+\midrule
+\multicolumn{2}{l}{\textbf{ASR}} \\
+Whisper (Radford et al., 2022) & Widely used multilingual baseline; failure analysis on Indian languages (no Odia, script errors). \\
+MMS (Pratap et al., 2023) & Open model with per-language adapters covering all 10 languages, including Odia. \\
+Omnilingual ASR (Meta, arXiv:2511.09690, 2025) & Newer open model for 1{,}600+ languages; its language-agnostic CTC variant produces wrong scripts, which motivated the Indic script repair. \\
+IndicVoices / IndicConformer (Javed et al., ACL Findings 2024, arXiv:2403.01926) & Natural Indian speech for 22 languages; IndicConformer was the best open model in every language. \\
+Vistaar / IndicWhisper (Bhogale et al., Interspeech 2023, arXiv:2305.15386) & Model rankings vary strongly across Indian benchmarks: a caution against over-generalising from 99 clips. \\
+Sarvam Saaras (Sarvam AI) & Commercial Indic ASR; best system on the evaluated subset. \\
+\midrule
+\multicolumn{2}{l}{\textbf{Metrics and evaluation}} \\
+cpWER (CHiME-6, Watanabe et al., 2020); MeetEval (von Neumann et al., 2023) & Speaker-attributed WER, computed with MeetEval. \\
+WDER (El Shafey et al., Interspeech 2019) & Share of words attributed to the wrong speaker. \\
+T-WER (arXiv:2203.16578, 2022); toWER (Emond et al., 2018); SN-WER (2026); orthographic variants (arXiv:2603.00941) & Plain WER over-penalises valid spelling and script variants in code-mixed Indian speech; CER is reported alongside WER. \\
+\midrule
+\multicolumn{2}{l}{\textbf{Overlap and speaker-attributed ASR}} \\
+DiCoW (Polok et al., arXiv:2501.00114, 2025) & Target-speaker ASR conditioned on diarization: the principled fix for overlapped speech, which naive re-transcription of the hidden speaker could not provide. \\
+DiarizationLM (Wang et al., Interspeech 2024, arXiv:2401.03506) & LLM post-correction of speaker attribution; noted as future work (reported to generalise poorly across ASR systems). \\
+\bottomrule
+\end{tabularx}
+
+\section{Multilingual and Indic-specific observations}
+\begin{itemize}
+  \item \textbf{Reference conventions.} English words are written in the native script with the English in brackets, in three bracket styles (\texttt{()} 22{,}047, \texttt{[]} 519, \texttt{\{\}} 10), and numbers as \texttt{word(digit)} (1{,}365). No ASR system produces this double form, so evaluation must pick one form and normalize references and hypotheses identically.
+  \item \textbf{Code-mixing is pervasive} (English within every language; Hindi inside an Odia clip; an English stretch in a Gujarati clip). Plain WER penalises valid spelling and script variants; CER is a fairer companion.
+  \item \textbf{Dravidian languages} (Tamil, Malayalam, Telugu, Kannada) show the highest WER even at moderate CER: one wrong letter in a long agglutinated word makes the whole word wrong.
+  \item \textbf{Script matters.} Language-agnostic models write the wrong script (Omnilingual CTC wrote Punjabi in Devanagari and Arabic script); Brahmic scripts share one Unicode layout, so letters can be mapped into the correct script. Whisper also mixes scripts (Telugu letters in a Malayalam clip).
+  \item \textbf{Language coverage beats model size.} Whisper has no Odia; IndicConformer (600M, trained on natural Indian speech) beats MMS-1B and Omnilingual-1B in every language by 15--30 cpWER points.
+  \item \textbf{Language identification} is hardest for Odia (confused with Assamese, Bengali, Gujarati) and for clips that begin in English; Saaras' LID handled Odia, MMS-LID did not.
+  \item \textbf{Devanagari is shared} by Hindi and Marathi; with no language column, function words separate them cleanly.
+  \item \textbf{Conversational structure.} Frequent short backchannels (``haan'', ``hmm'') overlap the other speaker; DER is 30.9\% inside overlapping speech vs.\ 9.4\% elsewhere, and overlap share is the strongest predictor of per-clip DER.
+  \item \textbf{Punctuation style} alone adds 4.5 WER points for Saaras, which punctuates differently from the references.
+\end{itemize}
+\end{document}

@@ -1,0 +1,103 @@
+/home/doom/diarization-assignment/.venv/lib/python3.11/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+0AEEA8NyVwY_11_609           overflow  +0.19  best  +0.34  corr 0.319 -> 0.539  applied +0.34  vad
+0SoItGfM_sY_7_88             overflow  +1.90  best  +1.97  corr 0.115 -> 0.557  applied +1.97  vad
+0VEwL9XZ0LY_261_557          overflow  +1.39  best  +1.28  corr -0.026 -> 0.590  applied +1.28  vad
+0esIFSOAcFs_0_913            overflow  -0.01  best  +0.01  corr 0.347 -> 0.347  applied +0.00  vad: no shift needed
+0p6cktLGIfY_12_930           overflow  +2.17  best  +2.91  corr 0.039 -> 0.654  applied +2.91  vad
+13VBh0Z6QmE_0_904            overflow  +0.11  best  -0.02  corr 0.522 -> 0.523  applied +0.00  vad: no shift needed
+1LFl5JEipII_0_597            overflow  -1.15  best  -0.01  corr 0.685 -> 0.686  applied +0.00  vad: no shift needed
+2HGP34TNvjg_84_194           overflow  +2.25  best  +2.24  corr 0.304 -> 0.596  applied +2.24  vad
+2LN6vb7EBn0_98_394           overflow  +0.91  best  +0.79  corr 0.009 -> 0.330  applied +0.79  vad
+2T4pjueLrsk_677_1290         overflow  +1.29  best  +1.19  corr 0.165 -> 0.614  applied +1.19  vad
+2gGHQgj9yno_0_99             overflow  -0.29  best  -0.03  corr 0.334 -> 0.337  applied +0.00  vad: no shift needed
+2iMXYxBTwbM_339_401          overflow  +4.75  best  +4.62  corr -0.060 -> 0.793  applied +4.62  vad
+37dND_0r6S8_60_222           overflow  +3.85  best  +3.72  corr -0.023 -> 0.399  applied +3.72  vad
+4Qg2jWP6_T0_136_202          overflow  +4.13  best  +4.07  corr 0.100 -> 0.776  applied +4.07  vad
+6-726qTlYeg_102_162          overflow  +5.25  best  -0.50  corr -0.001 -> 0.001  applied +5.25  FLAG: weak VAD fit, overflow fallback
+6ZeRgvDHwcI_6_100            overflow  +2.33  best  +2.99  corr 0.328 -> 0.684  applied +2.99  vad
+6f6TLzlP8Wk_82_144           overflow  +2.10  best  +2.06  corr -0.082 -> 0.707  applied +2.06  vad
+7L4gi7Ncc0s_90_148           overflow  +3.03  best  +2.99  corr -0.063 -> 0.558  applied +2.99  vad
+7WhVNRHbjIY_91_1089          overflow  +2.89  best  +2.90  corr 0.032 -> 0.311  applied +2.90  vad
+7YfsQPYY-W0_351_411          overflow  +4.63  best  +4.51  corr -0.041 -> 0.684  applied +4.51  vad
+7c9ePKgqams_299_869          overflow  +3.59  best  +3.77  corr 0.023 -> 0.522  applied +3.77  vad
+7k-xDqNjESc_73_981           overflow  +4.04  best  +4.03  corr -0.026 -> 0.411  applied +4.03  vad
+83gP2vLH7UY_255_2005         overflow  +4.23  best  +4.13  corr 0.014 -> 0.640  applied +4.13  vad
+86mMTUeDiR8_181_1079         overflow  +0.89  best  +1.00  corr 0.154 -> 0.691  applied +1.00  vad
+87Zbup3ohcw_106_445          overflow  +1.71  best  +3.63  corr 0.183 -> 0.608  applied +3.63  vad
+8Ve4SWhlrrA_0_70             overflow  +0.09  best  +0.05  corr 0.629 -> 0.631  applied +0.00  vad: no shift needed
+8mvORuRHw2U_0_1197           overflow  -0.43  best  -0.02  corr 0.369 -> 0.370  applied +0.00  vad: no shift needed
+8o7jKmq6HsM_30_1770          overflow  -0.81  best  +0.09  corr 0.261 -> 0.269  applied +0.00  vad: no shift needed
+8pkp-lpMJP0_326_926          overflow  +0.09  best  +0.06  corr 0.531 -> 0.553  applied +0.00  vad: no shift needed
+8r2Nltl0W4o_259_320          overflow  +6.36  best  +6.34  corr -0.031 -> 0.502  applied +6.34  vad
+90uAd6xpTPo_16_408           overflow  -1.17  best  +0.79  corr 0.467 -> 0.666  applied +0.79  vad
+9Aw8kg8w5Xo_0_83             overflow  +0.01  best  +0.04  corr 0.379 -> 0.383  applied +0.00  vad: no shift needed
+9_GMxc_JjyI_236_368          overflow  +1.55  best  +1.38  corr -0.004 -> 0.378  applied +1.38  vad
+ARCKJrGkITw_14_496           overflow  +3.81  best  +3.92  corr 0.053 -> 0.443  applied +3.92  vad
+ARZl7LT0UC0_73_130           overflow  +0.75  best  +0.98  corr -0.032 -> 0.311  applied +0.98  vad
+A_dohDOK6Ic_0_600            overflow  +0.09  best  -0.02  corr 0.518 -> 0.519  applied +0.00  vad: no shift needed
+B2ScTgeIIck_117_180          overflow  +1.65  best  +1.76  corr 0.143 -> 0.365  applied +1.76  vad
+BGAAfht5dYw_0_612            overflow  +0.09  best  -0.03  corr 0.324 -> 0.325  applied +0.00  vad: no shift needed
+BYLcUGNB_zM_20_1387          overflow  +4.03  best  +4.07  corr 0.463 -> 0.667  applied +4.07  vad
+Bngfppo1QtA_28_927           overflow  +2.47  best  +2.40  corr 0.018 -> 0.354  applied +2.40  vad
+CO_8ppdzq9U_0_695            overflow  -6.11  best  -0.01  corr 0.585 -> 0.585  applied +0.00  vad: no shift needed
+Cku_X_SL7qU_60_660           overflow -90.31  best  +1.31  corr -0.010 -> 0.348  applied +1.31  vad
+DPmew0didIM_191_512          overflow  +1.69  best  +1.92  corr -0.013 -> 0.435  applied +1.92  vad
+EmsKkNN2Me4_35_95            overflow  +3.10  best  +3.03  corr 0.120 -> 0.440  applied +3.03  vad
+ExGJodnzocM_212_527          overflow  +2.20  best  +2.12  corr 0.036 -> 0.448  applied +2.12  vad
+F2uXav-wriA_0_907            overflow  -0.15  best  +0.00  corr 0.463 -> 0.463  applied +0.00  vad: no shift needed
+FDMf9ApmoNU_16_686           overflow  +0.77  best  +0.67  corr 0.337 -> 0.694  applied +0.67  vad
+G6qzg93FxwE_21_116           overflow  +0.35  best  +0.56  corr 0.077 -> 0.449  applied +0.56  vad
+GEc_sS2KWo8_96_290           overflow  +0.76  best  +0.66  corr 0.605 -> 0.757  applied +0.66  vad
+GfFLEIAAumk_90_163           overflow  +3.13  best  +2.96  corr 0.015 -> 0.362  applied +2.96  vad
+Gq45evw6ytY_597_1464         overflow  +1.99  best  +2.02  corr 0.087 -> 0.587  applied +2.02  vad
+HZv_WvIr6lE_21_105           overflow  +0.43  best  +0.30  corr 0.166 -> 0.373  applied +0.30  vad
+HpYG46tGyYs_103_998          overflow  +1.39  best  +1.51  corr -0.013 -> 0.359  applied +1.51  vad
+IAm1rt-MYcA_4_558            overflow  +4.01  best  +3.98  corr 0.021 -> 0.524  applied +3.98  vad
+Iare1Emeueg_16_69            overflow  +0.76  best  +0.69  corr 0.033 -> 0.559  applied +0.69  vad
+IfTL8SSN270_62_671           overflow  +1.91  best  +1.84  corr -0.019 -> 0.273  applied +1.84  vad
+Ig6szCD8m20_46_106           overflow  +2.09  best  +2.01  corr -0.067 -> 0.379  applied +2.01  vad
+Iqhnt8ENm3U_27_88            overflow  +6.41  best  +6.44  corr 0.117 -> 0.457  applied +6.44  vad
+J4-VpEkBzWw_0_600            overflow  +0.09  best  -0.01  corr 0.596 -> 0.596  applied +0.00  vad: no shift needed
+JBYGLQJwFDc_103_407          overflow  +3.01  best  +2.80  corr 0.179 -> 0.713  applied +2.80  vad
+JSB1CeS4pP8_0_632            overflow  +0.09  best  -0.03  corr 0.614 -> 0.616  applied +0.00  vad: no shift needed
+Jc5AVwg2cZM_153_214          overflow  +1.45  best  +1.43  corr 0.032 -> 0.808  applied +1.43  vad
+KAtdcDieQMw_57_599           overflow  +0.17  best  +0.07  corr 0.442 -> 0.514  applied +0.00  vad: no shift needed
+KPkRi3GM7fs_47_642           overflow  +0.49  best  +0.48  corr 0.149 -> 0.585  applied +0.48  vad
+Kdi-ECuOaKg_2_78             overflow  +2.12  best  +1.99  corr 0.358 -> 0.654  applied +1.99  vad
+L7xRazDdtgw_19_83            overflow  +4.11  best  +3.94  corr 0.349 -> 0.664  applied +3.94  vad
+LBIWBxQ5H1s_90_1020          overflow  +3.09  best  +2.99  corr -0.023 -> 0.479  applied +2.99  vad
+LK23jX9tgZM_59_221           overflow  +0.31  best  +0.35  corr 0.323 -> 0.639  applied +0.35  vad
+LctYmmr9-Vg_0_61             overflow  +0.09  best  -0.01  corr 0.671 -> 0.672  applied +0.00  vad: no shift needed
+LqQHdo7t5Ps_198_498          overflow  +3.65  best  +3.50  corr -0.028 -> 0.537  applied +3.50  vad
+Md3p6RTanBg_315_426          overflow  +0.18  best  +0.11  corr 0.477 -> 0.524  applied +0.00  vad: no shift needed
+MmtWBUK2DKE_0_310            overflow  -3.39  best  -0.01  corr 0.583 -> 0.584  applied +0.00  vad: no shift needed
+NLgHpYyf5bY_313_383          overflow  +3.51  best  +3.94  corr -0.069 -> 0.408  applied +3.94  vad
+NuhdqCEuIBo_197_540          overflow  +1.93  best  +1.85  corr 0.012 -> 0.434  applied +1.85  vad
+O4_aeGFzZ8A_0_335            overflow  -0.59  best  +0.00  corr 0.374 -> 0.374  applied +0.00  vad: no shift needed
+OXUt5KnlUMo_91_181           overflow  +3.13  best  +3.00  corr -0.065 -> 0.586  applied +3.00  vad
+OxYCBQKZ3iY_0_1822           overflow -12.41  best  -0.01  corr 0.659 -> 0.660  applied +0.00  vad: no shift needed
+PCUA2q2C-2A_45_107           overflow  +0.39  best  +0.22  corr 0.243 -> 0.386  applied +0.00  vad: no shift needed
+PEDfT9-Yf2o_0_469            overflow  +0.09  best  +0.00  corr 0.756 -> 0.756  applied +0.00  vad: no shift needed
+PQB3-4sZUeY_0_1132           overflow  -0.47  best  -0.01  corr 0.543 -> 0.544  applied +0.00  vad: no shift needed
+PRAzUz0GANs_223_283          overflow  +4.45  best  +4.37  corr -0.049 -> 0.603  applied +4.37  vad
+PSIzXy5-y2E_2_918            overflow  +1.67  best  +1.99  corr 0.037 -> 0.532  applied +1.99  vad
+PVDfS7lcJHY_0_360            overflow  -1.23  best  -0.03  corr 0.500 -> 0.506  applied +0.00  vad: no shift needed
+Pjre5dpnKGA_0_330            overflow  +0.11  best  -0.03  corr 0.571 -> 0.573  applied +0.00  vad: no shift needed
+QhpjuNTZoA8_0_586            overflow  +0.09  best  -0.01  corr 0.332 -> 0.332  applied +0.00  vad: no shift needed
+QuA_B6IZ6Ls_61_1863          overflow  +1.99  best  +1.85  corr -0.004 -> 0.083  applied +1.99  FLAG: weak VAD fit, overflow fallback
+RL2fhIEEbZg_0_65             overflow  +0.24  best  +0.00  corr 0.473 -> 0.473  applied +0.00  vad: no shift needed
+RL2fhIEEbZg_66_1034          overflow  +1.76  best  +1.53  corr -0.006 -> 0.410  applied +1.53  vad
+RWTmftezCwI_0_60             overflow  +0.09  best  -0.09  corr 0.230 -> 0.238  applied +0.00  FLAG: weak VAD fit, overflow fallback
+RZUZyvRzi80_0_336            overflow  +0.12  best  -0.02  corr 0.620 -> 0.621  applied +0.00  vad: no shift needed
+SZ7ay4OjfAE_0_897            overflow  -1.03  best  -0.02  corr 0.526 -> 0.527  applied +0.00  vad: no shift needed
+T3I2T-cfhG4_160_210          overflow  +1.40  best  +1.40  corr -0.088 -> 0.573  applied +1.40  vad
+TU3M6wSQV_g_99_171           overflow  +1.93  best  +1.82  corr -0.022 -> 0.381  applied +1.82  vad
+Tlha36rSd5o_240_374          overflow  +1.45  best  +1.32  corr -0.055 -> 0.517  applied +1.32  vad
+TrPnW5kLAyQ_93_513           overflow  +0.45  best  +0.31  corr 0.367 -> 0.597  applied +0.31  vad
+U_EHjxThUgc_181_289          overflow  +1.97  best  +1.78  corr -0.014 -> 0.392  applied +1.78  vad
+VHlIFsHPWbk_23_470           overflow  +0.67  best  +0.51  corr 0.128 -> 0.463  applied +0.51  vad
+VKY0uuZ6Om8_575_935          overflow  +4.81  best  +5.03  corr -0.031 -> 0.477  applied +5.03  vad
+VY_4x1scS-Y_13_121           overflow  +2.35  best  +2.40  corr 0.009 -> 0.507  applied +2.40  vad
+
+wrote /home/doom/diarization-assignment/results/offsets.csv

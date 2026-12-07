@@ -1,0 +1,43 @@
+$ labels.py
+   asgiven: 99 clips, 9868 segments kept, 54 dropped -> /home/doom/diarization-assignment/data/labels/asgiven
+$ labels.py --offsets results/offsets.csv --name corrected
+   corrected: 99 clips, 9874 segments kept, 48 dropped -> /home/doom/diarization-assignment/data/labels/corrected
+$ postprocess_diar.py apply --system pyannote-community-1 --gap 0.75
+   wrote 99 clips to /home/doom/diarization-assignment/results/diar/pyannote-community-1+bridge0.75
+$ postprocess_diar.py apply --system pyannote-3.1 --gap 0.75
+   wrote 99 clips to /home/doom/diarization-assignment/results/diar/pyannote-3.1+bridge0.75
+$ postprocess_diar.py apply --system sortformer-4spk-v2 --gap 0.5
+   wrote 99 clips to /home/doom/diarization-assignment/results/diar/sortformer-4spk-v2+bridge0.5
+$ fuse_diarization.py --name dover3
+   fused 3 systems -> /home/doom/diarization-assignment/results/diar/dover3 (99 clips)
+$ score_diarization.py pyannote-community-1 pyannote-3.1 pyannote-community-1+bridge0.75 pyannote-3.1+bridge0.75 sortformer-4spk-v2 sortformer-4spk-v2+bridge0.5 dover3
+   test 79 corrected_speech pyannote-community-1+bridge0.75   79.0          14.78               10.91    3.88           5.38         5.53       14.97       21.12            84.81               -0.15
+   test 79 corrected_speech              sortformer-4spk-v2   79.0          21.13               17.90    6.57           3.28        11.28       18.81       27.31            59.49               -0.44
+   test 79 corrected_speech    sortformer-4spk-v2+bridge0.5   79.0          21.07               17.71    5.89           3.73        11.45       18.83       27.28            59.49               -0.44
+$ score_asr.py whisper-large-v3__pyannote-community-1 whisper-large-v3__pyannote-3.1 whisper-large-v3-turbo__pyannote-community-1 mms-1b-all__pyannote-community-1 mms-1b-all+smooth__pyannote-community-1 mms-1b-all-words__pyannote-community-1 saaras-v4__pyannote-community-1 saaras-v4+ovl__pyannote-community-1 saaras-v4+ovlf__pyannote-community-1 saaras-v4+smooth__pyannote-community-1 saaras-v4-words__pyannote-community-1 omni-omniASR_CTC_1B_v2__pyannote-community-1 omni-omniASR_CTC_1B_v2+script__pyannote-community-1 mms-1b-all+script__pyannote-community-1 saaras-v4-words__dover3 whisper-large-v3__dover3 mms-1b-all-words__dover3 indicconformer-ctc__pyannote-community-1
+   test, available corrected removed                            whisper-large-v3__dover3   79.0   106518.0     86.6   86.1   73.5    18.6          89.1
+   test, available corrected removed                      whisper-large-v3__pyannote-3.1   79.0   106518.0     86.8   86.1   73.5    19.2          89.4
+   test, available corrected removed              whisper-large-v3__pyannote-community-1   79.0   106518.0     86.7   86.1   73.5    19.6          89.3
+$ choose_routing.py
+   test 79 clips  Omni+script only                   cpWER 70.6  CER 45.5  WDER 10.9
+   test 79 clips  routed (dev choice)                cpWER 47.5  CER 27.2  WDER 6.7
+   test 79 clips  oracle (test choice, upper bound)  cpWER 47.5  CER 27.2  WDER 6.7
+$ make_final_table.py
+   Saaras-words clips (28)           improved            NaN                 NaN              NaN                   NaN    NaN              NaN    30.59    7.27  21.34  11.70
+   
+   language from audio correct on 99/99 clips
+$ significance.py
+             WER (Saaras-words clips)   all     28            24.88            22.17    -2.71       -4.17       -1.27      20      7     1
+             CER (Saaras-words clips)   all     28            12.55            11.30    -1.24       -1.91       -0.64      19      6     3
+            WDER (Saaras-words clips)   all     28             7.70             7.24    -0.46       -2.31        1.20      10     13     5
+$ failure_analysis.py
+      PVDfS7lcJHY_0_360   Kannada           6        6      11.27  360.0          46.70                0.24        0.68 routed-indicconformer
+   86mMTUeDiR8_181_1079   Bengali           5        5       5.17  898.0          28.07                0.23        0.56 routed-indicconformer
+      Iqhnt8ENm3U_27_88   Marathi           3        3      16.55   61.0          44.12                0.22        0.48       saaras-v4-words
+$ make_wide_table.py
+   wrote /home/doom/diarization-assignment/results/tables/results_per_video.csv: 99 videos x 46 columns
+$ make_figures.py
+   wrote /home/doom/diarization-assignment/results/figures/fig4_baseline_vs_improved.png
+   wrote /home/doom/diarization-assignment/results/figures/fig5_per_language.png
+   wrote /home/doom/diarization-assignment/results/figures/fig6_diarizers_by_speakers.png
+all steps done

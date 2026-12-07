@@ -1,0 +1,10 @@
+scope,pipeline,DER_asgiven_%,DER_c025_asgiven_%,DER_corrected_%,DER_c025_corrected_%,JER_%,spk_count_acc_%,cpWER_%,WDER_%,WER_%,CER_%
+all 99,baseline,25.58,22.04,14.99,11.71,21.81,82.83,63.49,8.45,61.74,32.41
+all 99,best off-the-shelf,25.58,22.04,14.99,11.71,21.81,82.83,44.58,6.44,41.43,24.50
+all 99,improved,23.22,19.34,13.16,9.33,19.63,79.80,44.51,6.44,41.28,24.42
+test 79,baseline,25.95,22.43,15.44,12.17,22.32,84.81,65.51,8.95,63.92,33.90
+test 79,best off-the-shelf,25.95,22.43,15.44,12.17,22.32,84.81,46.10,6.74,43.04,26.17
+test 79,improved,23.65,19.77,13.65,9.82,20.22,78.48,46.07,6.78,42.90,26.10
+Saaras-words clips (28),baseline,,,,,,,31.85,7.20,24.18,13.22
+Saaras-words clips (28),best off-the-shelf,,,,,,,31.85,7.20,24.18,13.22
+Saaras-words clips (28),improved,,,,,,,30.59,7.27,21.34,11.70

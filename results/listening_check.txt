@@ -1,0 +1,67 @@
+LISTENING CHECK: do the label times match the audio?
+
+Check each clip two ways:
+  (1) Open data/audio/<file>.wav in a player that shows the time. Does each line start at the clip time shown?
+  (2) Open the YouTube link (starts at start_sec, none of our code involved). Does each line start at the video time shown?
+If labels are right, both should match. If labels are late by X s, each line is heard X s EARLIER than shown.
+
+==========================================================================================
+Iare1Emeueg   (Hindi, labels run only 0.76 s past the clip end)
+file: data/audio/Iare1Emeueg_16_69.wav    clip length 53 s
+youtube: https://www.youtube.com/watch?v=Iare1Emeueg&t=16s   (clip 0:00 = video 0:16.00)
+   clip 0:01.49-0:01.97  (video 0:17.49)  Speaker A: हाय (hi) मम्मा (mama)।
+   clip 0:02.53-0:10.67  (video 0:18.53)  Speaker B: हुँ। कब से ट्राई {try} कर रही हूँ मैं। ये लैपटॉप {laptop} में कुछ प्रॉब्लम {problem} है। स
+   clip 0:10.99-0:16.79  (video 0:26.99)  Speaker A: मां नेटवर्क {network} में प्रॉब्लम {problem} है। कितनी बार बोला लैपटॉप {laptop} बिल्कुल ठी
+   clip 0:17.27-0:28.91  (video 0:33.27)  Speaker B: ठीक हूँ बेटा। चल रहा है। ओ (oh) आई (I) फॉरगॉट (forgot) टू (to) टेल (tell) यू (you)। चक्र ह
+   clip 0:30.15-0:31.31  (video 0:46.15)  Speaker B: तुझे भी ट्राई {try} करना चाहिए।
+   clip 0:32.03-0:33.47  (video 0:48.03)  Speaker A: मम्मा (mama) चक्राज इस (is) सो (so)...
+   ...
+   clip 0:43.99-0:46.07  (video 0:59.99)  Speaker B: वो क्या था? कोई है तुम्हारे साथ?
+   clip 0:46.71-0:50.03  (video 1:02.71)  Speaker A: नहीं। क्यों? कुछ नहीं। व्हाई (Why) वुड (would) यू (you) से (say) दैट (that)? कोई नहीं।
+   clip 0:50.47-0:53.76  (video 1:06.47)  Speaker B: अरे कोई है। अभी अभी तुम्हारे पीछे किसी को...
+
+==========================================================================================
+NLgHpYyf5bY   (Hindi, labels run 3.5 s past the clip end)
+file: data/audio/NLgHpYyf5bY_313_383.wav    clip length 70 s
+youtube: https://www.youtube.com/watch?v=NLgHpYyf5bY&t=313s   (clip 0:00 = video 5:13.00)
+   clip 0:00.01-0:00.89  (video 5:13.01)  Speaker A: करने हैं मुझे वो।
+   clip 0:01.07-0:01.65  (video 5:14.07)  Speaker B: हुँ
+   clip 0:01.49-0:04.21  (video 5:14.49)  Speaker A: मुझे बिल्कुल ही मैं इडनी फ़ाइन (fine) महसूस कर रहा हूँ।
+   clip 0:04.19-0:22.45  (video 5:17.19)  Speaker B: अंकल हमारे सत्तर (70) साल के हैं तो एज (age) इज (is) नॉट (not) द (the) लिमिट (limit) फॉर (
+   clip 0:23.17-0:37.27  (video 5:36.17)  Speaker B: बाकी आपको यही मैसेज (message) है कि कोई भी स्पाइन (spine) का पेशेंट (patient) कोई भी अगर इ
+   clip 0:37.79-0:57.35  (video 5:50.79)  Speaker B: और हम उसको पहले असेस (access) करेंगे बताएंगे जो रियलिटी (reality) है सामने बैठ के पूरा असे
+   ...
+   clip 0:57.69-0:58.29  (video 6:10.69)  Speaker B: खुश हैं?
+   clip 0:57.81-1:12.29  (video 6:10.81)  Speaker A: जी मैं बहुत खुश हूँ जी। मैं ये कहूँगा जिसको भी ऐसी प्रॉब्लम (problem) है एक बार हीलिंग (he
+   clip 1:12.43-1:13.51  (video 6:25.43)  Speaker B: ठीक धन्यवाद अंकल (uncle) ।
+
+==========================================================================================
+RL2fhIEEbZg   (Telugu, clip starts at 0 s, labels run only 0.24 s past the end)
+file: data/audio/RL2fhIEEbZg_0_65.wav    clip length 65 s
+youtube: https://www.youtube.com/watch?v=RL2fhIEEbZg&t=0s   (clip 0:00 = video 0:00.00)
+   clip 0:00.57-0:04.35  (video 0:00.57)  Speaker A: హలో(hello) ఎవ్రీవన్(everyone) దిస్(this) ఈజ్(is) ఇందు కుమార్ వెల్కమ్(welcome) టు(to) ఎన్టీ
+   clip 0:04.67-0:22.65  (video 0:04.67)  Speaker A: సుధీర్ బాబు గారు కరుణ కుమార్ గారి కాంబినేషన్(combination)-లో వచ్చిన మూవీ(movie) శ్రీదేవి స
+   clip 0:22.87-0:26.05  (video 0:22.87)  Speaker A: హలో(hello) సర్(sir) హలో(hello) అండి ఎలా ఉన్నారు
+   clip 0:24.25-0:25.37  (video 0:24.25)  Speaker B: హలో(hello) అండి
+   clip 0:26.65-0:29.68  (video 0:26.65)  Speaker C: వెరీ(very) గుడ్(good) సూపర్(super) గట్టిగా చెప్పండి ఇందాక ఏం బేస్(base) వాయిస్(voice) అది
+   clip 0:28.11-0:28.75  (video 0:28.11)  Speaker A: అసలు
+   ...
+   clip 0:54.37-0:59.51  (video 0:54.37)  Speaker C: అదే సేమ్ (same) కైండ్ (kind) ఆఫ్ (of) రోల్స్ (roles) సేమ్ రొటీన్ (routine) చేశామంటే సో (so
+   clip 0:59.57-1:00.17  (video 0:59.57)  Speaker A: ఉమ్
+   clip 1:00.15-1:05.24  (video 1:00.15)  Speaker C: కథలు ఎంచుకున్నప్పుడే కొంచెం డిఫరెంట్ (different) రోల్స్ (roles) ట్రై (try) చేస్తూ ఉన్నామంట
+
+==========================================================================================
+TU3M6wSQV_g   (Telugu, labels run 1.9 s past the clip end)
+file: data/audio/TU3M6wSQV_g_99_171.wav    clip length 72 s
+youtube: https://www.youtube.com/watch?v=TU3M6wSQV_g&t=99s   (clip 0:00 = video 1:39.00)
+   clip 0:00.01-0:03.05  (video 1:39.01)  Speaker A: ప్రయత్నం చేద్దాం తేజ గారు కూడా ఇక్కడే ఉన్నారు అండ్(and) హాయ్(hi) అండి
+   clip 0:03.03-0:03.55  (video 1:42.03)  Speaker B: హాయ్(hi) మేడం(madam)
+   clip 0:03.53-0:04.11  (video 1:42.53)  Speaker A: నమస్తే
+   clip 0:04.13-0:04.75  (video 1:43.13)  Speaker B: నమస్తే మేడం(madam)
+   clip 0:04.71-0:05.29  (video 1:43.71)  Speaker A: మీ పేరు
+   clip 0:05.25-0:08.35  (video 1:44.25)  Speaker B: నా పేరు బిఎస్ఎస్(BSS) కృష్ణ అండి నా స్వగ్రామం గుంటూరు అండి
+   ...
+   clip 0:59.05-1:13.93  (video 2:38.05)  Speaker B: అంతా బాగానే నయం అవుతుంది. చాలా బాగా పాజిటివ్(positive) గా ఉందని చెప్పి చెప్పడం జరిగింది. అ
+   clip 1:07.45-1:07.59  (video 2:46.45)  Speaker A: ఉమ్
+   clip 1:12.45-1:12.83  (video 2:51.45)  Speaker A: ఉమ్మ్
+

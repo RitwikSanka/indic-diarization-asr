@@ -1,0 +1,4 @@
+len_bin,clips,DER_mean,cpWER_mean,WDER_mean
+<2 min,37,14.4,31.1,6.7
+2-10 min,35,11.7,37.9,5.2
+>10 min,27,13.3,48.5,7.4

@@ -1,0 +1,3 @@
+pyannote-community-1+bridge0.75
+sortformer-4spk-v2+bridge0.5
+gaussian=0.5

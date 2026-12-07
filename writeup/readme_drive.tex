@@ -1,0 +1,31 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{enumitem,booktabs,tabularx,array}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,leftmargin=1.2em}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\pagestyle{empty}
+\begin{document}
+{\Large\bfseries Sarvam Assignment: Diarization and ASR Benchmarking --- folder guide}\\[2pt]
+Ritwik Sanka, December 2026
+
+\bigskip
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{5.6cm}Y}
+\toprule
+File / folder & Contents \\
+\midrule
+\texttt{01\_Colab\_notebook.ipynb} & \textbf{Deliverable 1.} Reproducible notebook for the complete pipeline: audio extraction, label parsing and timestamp-offset check, diarization, ASR, scoring, improved pipeline, tables and figures. All code is embedded. Opens directly in Colab (T4 GPU); reads audio and shipped model outputs from \texttt{project/}. \\
+\texttt{02\_Results\_per\_model\_per\_video.xlsx} & \textbf{Deliverable 2.} Baseline vs.\ improved metrics (DER, JER, speaker-count accuracy, cpWER, WDER, WER, CER), per model and per video; summary and significance sheets. \\
+\texttt{03\_Writeup.pdf} & \textbf{Deliverable 3.} Approach, design choices, experiments and failure cases. \\
+\texttt{03b\_Detailed\_report.pdf} & Extended version of the writeup with all tables and figures. \\
+\texttt{04\_Papers\_and\_Indic\_observations.pdf} & \textbf{Deliverable 4.} Papers and ideas behind the approach, and multilingual / Indic-specific observations. \\
+\texttt{project/} & Everything the notebook uses: \texttt{src/} (all code), \texttt{data/audio/} (99 clips, 16\,kHz mono), \texttt{data/labels/} (parsed and time-corrected references), \texttt{results/} (raw outputs of every model, all tables and figures), \texttt{README.md}. \\
+\bottomrule
+\end{tabularx}
+
+\bigskip
+\textbf{Running the notebook.} Open \texttt{01\_Colab\_notebook.ipynb} in Colab, select a T4 GPU, add the secrets \texttt{HF\_TOKEN} (and \texttt{SARVAM\_API\_KEY} for the Saaras steps), set \texttt{DRIVE\_PROJECT} to the location of \texttt{project/} in your Drive (e.g.\ after adding a shortcut to this folder), and run all cells. With \texttt{RUN\_FULL = False} (default) the heavy model runs are reused from \texttt{project/results/} (produced by the same code on an RTX 3050) and all metrics, tables and figures are recomputed; a built-in self-check re-runs two clips from scratch and compares them with the shipped outputs. \texttt{RUN\_FULL = True} recomputes everything from audio (several hours).
+
+\bigskip
+\textbf{Key numbers} (79 held-out test clips): diarization DER 15.4\% $\rightarrow$ 13.7\% (time-corrected labels; 25.9\% $\rightarrow$ 23.6\% on the labels as given); speaker-attributed cpWER 65.5\% $\rightarrow$ 46.1\%. The reference timestamps were found to be 1--6\,s late in 68 clips; every diarization metric is reported on both the original and the corrected labels.
+\end{document}

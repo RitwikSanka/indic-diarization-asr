@@ -1,0 +1,203 @@
+% Sarvam ASR assignment: diarization + ASR benchmarking on 99 Indic YouTube clips.
+% Overleaf: upload this folder (main.tex, numbers.tex, figures/) and compile with pdfLaTeX.
+% Every result number is a macro defined in numbers.tex, generated from the result tables by
+% src/make_writeup_numbers.py, so the text can't go stale. Edit the words freely.
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.7cm]{geometry}
+\usepackage{graphicx,booktabs,xcolor,enumitem,caption,subcaption}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,leftmargin=1.2em}
+\captionsetup{font=small,skip=3pt}
+\input{numbers}
+
+\title{\vspace{-1.3cm}Sarvam Assignment: Speaker Diarization and ASR Benchmarking on Multiple Indian Languages,\\ and an Improved Pipeline with Diarizer Ensembling and Language-Aware ASR Selection}
+\author{Ritwik Sanka}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.8cm}
+
+\paragraph{Summary.}
+\begin{itemize}
+  \item \textbf{Data:} 99 clips (12.3\,h, 10 languages, 2--8 speakers). In 68 of the 73 clips that do not start at 0\,s, the reference timestamps are 1--6\,s \emph{late}; we measured the shift per clip, confirmed it by ear, and report every diarization metric on the labels \emph{as given} and \emph{time-corrected}.
+  \item \textbf{Diarization:} best single system pyannote community-1, DER \derBaseTest\% (corrected labels, collar 0, overlap scored, 79 held-out clips). Our pipeline (pause merging + DOVER-Lap fusion of three diarizers) reaches \derImprTest\% (as given: \derAsgivenBaseTest\% $\rightarrow$ \derAsgivenImprTest\%).
+  \item \textbf{ASR:} Sarvam Saaras v4 is best (cpWER \cpwerSaarasSub\%, WDER \wderSaarasSub\% on a 53-clip subset); among open models AI4Bharat IndicConformer wins every language (cpWER \cpwerIndicAll\% vs.\ MMS \cpwerMmsAll\%, Whisper \cpwerWhisperAll\%, all 99 clips).
+  \item \textbf{Honest split of the gains:} the diarization gain is from our changes; the ASR gain is almost entirely from choosing the right off-the-shelf model.
+\end{itemize}
+
+%=====================================================================
+\section{Data, audio extraction and the evaluation setup}
+\paragraph{Choices.}
+\begin{itemize}
+  \item \textbf{Audio:} yt-dlp downloads each video's audio; ffmpeg cuts exactly $[\mathit{start\_sec}, \mathit{end\_sec}]$ (sample-accurate) to 16\,kHz mono WAV. Verified: an independent window-only download matches to within 1\,ms. 99 of 100 rows (one video removed from YouTube); one video appears twice with two windows.
+  \item \textbf{Languages} (no language column is given): detected from the reference script; Devanagari clips split into Hindi/Marathi by function words. Marathi 15, Gujarati 12, Telugu 12, Tamil 10, Hindi 10, Kannada 9, Odia 9, Bengali 8, Punjabi 7, Malayalam 7.
+  \item \textbf{Metrics:} DER (collar 0 as headline, 0.25\,s also reported), JER, exact speaker-count accuracy, cpWER (MeetEval), WDER, plus speaker-agnostic WER and CER (CER is fairer for agglutinative languages). Overlap is always scored; no model is ever given the number of speakers.
+  \item \textbf{Text normalization} (identical for every system): keep the native-script word and drop the English gloss in brackets (e.g.\ the Devanagari word for ``coffee'' followed by \texttt{(coffee)} keeps only the Devanagari word), remove tags such as \texttt{<noise>}, remove punctuation (headline) or keep it (also reported; it adds \punctSaaras\ WER points for Saaras, i.e.\ it mostly measures punctuation style).
+  \item \textbf{Splits:} 20 dev clips (2 per language) for every tuning decision; all reported improvements are on the 79 held-out test clips.
+\end{itemize}
+
+\paragraph{Ground reality 1: the reference clock is shifted.}
+While listening, the first labelled line of several clips was spoken \emph{before} \textit{start\_sec}. We measured the shift per clip by sliding the labels' speech pattern over a Silero VAD track (independent of the evaluated models, 10\,ms steps):
+\begin{itemize}
+  \item 68 of 73 clips with $\mathit{start\_sec}>0$ are late (median 2.0\,s, max 6.4\,s); all 26 clips with $\mathit{start\_sec}=0$ are within 0.1\,s. A clip starting at 0\,s cannot have been cut earlier, so the most likely cause is that those labels were made on audio cut a few seconds before \textit{start\_sec}. A model delay (e.g.\ CTC) would affect both groups and is far smaller.
+  \item The estimates agree with listening on 5 clips (e.g.\ $\approx$2\,s, $\approx$4\,s, $\approx$0.7\,s, 0\,s) and with ASR word positions on another. The words and speakers are correct; only the clock is off.
+  \item Effect: community-1 DER \derAsgivenCone\% (as given) vs.\ \derCone\% (corrected). We report both; the corrected labels move every segment by the clip's offset and drop lines that end up mostly outside the clip.
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{figures/fig1_label_shift.png}\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{figures/fig4_baseline_vs_improved.png}\end{subfigure}
+\caption{Left: measured delay of the labels per clip. Right: baseline (first benchmark), best off-the-shelf and our improved pipeline on the 79 test clips.}
+\end{figure}
+
+\paragraph{Ground reality 2: other label problems (complete list from an automatic audit).}
+\begin{itemize}
+  \item \textbf{Broken or typo segments (3):} one zero-length segment; one ending before it starts (\texttt{[939.09-155.91]}); one 15-minute ``turn'' carrying a single sentence (\texttt{[108.11-1017.40]}), which alone moves that clip's DER from $\approx$11\% to $\approx$39\%. All three are dropped.
+  \item \textbf{Missing labels:} one clip's labels stop 90\,s before its end although the conversation continues (confirmed by ear); two more end 6--12\,s early and four start 6--10\,s late (not verified).
+  \item \textbf{Non-speech labelled as speakers:} $\approx$400 segments contain only a tag (\texttt{<noise>} 139, \texttt{<unintelligible>} 154, \texttt{<laughter>} 77, \dots), each assigned to a speaker; one ``speaker'' has only tags, and 7 speakers speak for under 2\,s in total.
+  \item \textbf{Inconsistent boundaries:} a speaker overlaps \emph{themselves} 136 times in 37 clips (median 0.4\,s); 28 segments imply impossible speaking rates ($>$30 characters/s); 1 exact duplicate, 3 empty-text and 7 sub-100\,ms segments.
+  \item \textbf{Transcription conventions:} English glosses in three bracket styles (22{,}047 \texttt{()}, 519 \texttt{[]}, 10 \texttt{\{\}}), 293 glosses with no space before the next word, 1{,}365 numbers written as \texttt{word(digit)}.
+  \item \textbf{Segmentation style:} labels are utterance-level: 92.6\% of each clip is labelled as speech on average and short pauses inside a turn are not boundaries, as in IndicDiarBench~\cite{indicdiarbench}. Overlap is 6.5\% of labelled speech on average (max 53.5\%).
+\end{itemize}
+
+%=====================================================================
+\section{Diarization baselines}
+\paragraph{Choices.} pyannote community-1 and 3.1~\cite{pyannote} (the standard open pipelines) and NVIDIA Streaming Sortformer 4spk-v2~\cite{sortformer} (end-to-end, a genuinely different design). DiariZen~\cite{diarizen} was prepared for Colab but [add result or say not run].
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+System (79 test clips) & DER & DER as given & miss & FA & conf. & JER & spk.\ count \\
+\midrule
+pyannote community-1 & \derCone & \derAsgivenCone & \missCone & \faCone & \confCone & \jerCone & \spkCone \\
+pyannote 3.1 & \derPthree & \derAsgivenPthree & \missPthree & \faPthree & \confPthree & \jerPthree & \spkPthree \\
+Sortformer 4spk-v2 & \derSort & \derAsgivenSort & \missSort & \faSort & \confSort & \jerSort & \spkSort \\
+\midrule
+community-1 + pause merging & \derConeBridge & \derAsgivenConeBridge & \missConeBridge & \faConeBridge & \confConeBridge & \jerConeBridge & \spkConeBridge \\
+DOVER-Lap fusion of all three (ours) & \textbf{\derFusion} & \textbf{\derAsgivenFusion} & \missFusion & \faFusion & \confFusion & \textbf{\jerFusion} & \spkFusion \\
+\bottomrule
+\end{tabular}
+\caption{Diarization, \% (corrected labels unless stated, collar 0, overlap scored).}
+\end{table}
+
+\paragraph{Findings.}
+\begin{itemize}
+  \item pyannote 3.1 and community-1 have identical missed speech and false alarm (same segmentation model); community-1 confuses speakers less and counts them better.
+  \item Sortformer ties community-1 on clips with $\le$4 speakers but collapses on 5+ speakers: its 4-speaker cap, measured (Fig.~\ref{fig:more}).
+  \item \textbf{Overlap drives the error:} DER is \derInOverlap\% inside overlapping speech vs.\ \derOutOverlap\% elsewhere, and rises from \derOvA\% (clips with $<$3\% overlap) to \derOvD\% ($>$10\%). Clips with 5+ speakers average \derFivePlus\% DER. pyannote mostly \emph{under}-counts speakers.
+\end{itemize}
+
+%=====================================================================
+\section{ASR on diarized speech}
+\paragraph{Choices.}
+\begin{itemize}
+  \item \textbf{Systems:} Whisper large-v3 and turbo~\cite{whisper}; Meta MMS-1B~\cite{mms}; Meta Omnilingual CTC-1B~\cite{omnilingual}; AI4Bharat IndicConformer-600M~\cite{indicvoices}; Sarvam Saaras v4 (API). Saaras ran on a fixed, language-balanced 53-clip subset (credit limit) and every system is also scored on that subset.
+  \item \textbf{Two ways to combine diarization and ASR:} (A) transcribe each diarized speaker chunk ($\le$28\,s, one speaker at a time), as the task asks; (B) transcribe longer windows with word timestamps and give each word to the speaker active at its midpoint.
+  \item \textbf{Overlap strategy:} single-channel ASR hears one mixed signal, so in overlap only the dominant speaker is transcribed. We tested transcribing the ``hidden'' speaker separately (Sec.~\ref{sec:improve}).
+  \item \textbf{Language:} for the baselines the language comes from the reference script (disclosed); the improved pipeline detects it from audio.
+\end{itemize}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+ASR (53-clip subset, community-1 diarization) & cpWER & WER & CER & WDER \\
+\midrule
+Saaras v4 (API) & \textbf{\cpwerSaarasSub} & \textbf{\werSaarasSub} & \textbf{\cerSaarasSub} & \wderSaarasSub \\
+IndicConformer-600M (open) & \cpwerIndicSub & \werIndicSub & \cerIndicSub & \wderIndicSub \\
+MMS-1B & \cpwerMmsSub & \werMmsSub & \cerMmsSub & \wderMmsSub \\
+Omnilingual CTC-1B (+ script repair) & \cpwerOmniSub\ (\cpwerOmniScriptSub) & \werOmniSub & \cerOmniSub & \wderOmniSub \\
+Whisper large-v3 & \cpwerWhisperSub & \werWhisperSub & \cerWhisperSub & \wderWhisperSub \\
+Whisper large-v3-turbo & \cpwerTurboSub & \werTurboSub & \cerTurboSub & \wderTurboSub \\
+\bottomrule
+\end{tabular}
+\caption{ASR, \% (corrected labels, punctuation removed). Saaras' subset is easier than average (2.8 vs.\ 4.2 speakers per clip), so compare rows only within this table.}
+\end{table}
+
+\paragraph{Findings and failure cases.}
+\begin{itemize}
+  \item \textbf{Whisper fails on these languages:} no Odia (it detected Bengali, Nepali, English or Marathi on the 9 Odia clips), garbled Dravidian output (Telugu letters inside a Malayalam clip), and only 50k output words against 124k reference words.
+  \item \textbf{Omnilingual CTC writes the wrong script} because it is not told the language (Punjabi output: 41\% Devanagari, 38\% Arabic script); where the script is right it beats MMS (Hindi).
+  \item \textbf{IndicConformer}, trained on natural Indian speech (IndicVoices), beats MMS and Omnilingual in every language, by 15--30 cpWER points.
+  \item \textbf{When the words are right but the speakers are not:} on a fast Punjabi comedy clip Saaras gets 28\% WER but 85\% cpWER, and on a 6-speaker Malayalam drama scene 21\% vs.\ 50\%: these failures are diarization, not recognition.
+\end{itemize}
+
+%=====================================================================
+\section{Improving the pipeline}\label{sec:improve}
+All settings were chosen on the 20 dev clips; results are on the 79 test clips, with paired bootstrap 95\% confidence intervals over clips.
+
+\paragraph{What worked.}
+\begin{itemize}
+  \item \textbf{Pause merging (diarization).} The references are utterance-level, while diarizers cut at every pause. Merging a speaker's segments across gaps $<$0.75\,s (tuned on dev) trades missed speech for a little false alarm: DER \derCone\% $\rightarrow$ \derConeBridge\%.
+  \item \textbf{DOVER-Lap fusion~\cite{doverlap} of community-1, 3.1 and Sortformer} (each after pause merging; the fusion set was chosen on dev): DER \derImprTest\%, collar 0.25: \derCollarBaseTest\% $\rightarrow$ \derCollarImprTest\%, JER \jerBaseTest\% $\rightarrow$ \jerImprTest\%. Against the single best system: \sigDer\ points [\sigDerLo, \sigDerHi], \sigDerBetter\ of \sigDerN\ clips better. Assigning words with the fused diarization also lowers WDER for every word-timestamp system. Trade-off: exact speaker count \spkBaseTest\% $\rightarrow$ \spkImprTest\%.
+  \item \textbf{Language from audio} (ground truth must not be an input): Saaras' language ID with MMS-LID as a fallback is correct on 99/99 clips (MMS-LID alone: 93/99, all errors on Odia). The fallback rule was set after seeing the errors.
+  \item \textbf{Choosing the open ASR per language on dev} (MMS vs.\ Omnilingual + script repair vs.\ IndicConformer): IndicConformer wins every language; cpWER \sigRoute\ points [\sigRouteLo, \sigRouteHi] vs.\ MMS on the \sigRouteN\ test clips without Saaras.
+  \item \textbf{Saaras on longer windows with word timestamps} (strategy B, 28 clips): more context improves recognition (WER change \sigSawWer, CER \sigSawCer\ points) while speaker attribution, done with the fused diarization, stays level (WDER change \sigSawWder\ points, not significant); cpWER \cpwerBaseSaw\% $\rightarrow$ \cpwerImprSaw\%.
+\end{itemize}
+
+\paragraph{What did not work.}
+\begin{itemize}
+  \item \textbf{Transcribing the hidden speaker in overlap:} cpWER \cpwerSaarasSub\% $\rightarrow$ \cpwerSaarasOvlSub\% (the ASR re-transcribes the louder speaker); a backchannel filter only brings it back to \cpwerSaarasOvlfSub\%. Proper fixes are target-speaker ASR such as DiCoW~\cite{dicow} or speech separation.
+  \item \textbf{Smoothing short A-B-A speaker flips:} WDER \wderSaarasSub\% $\rightarrow$ \wderSaarasSmoothSub\% (the short ``flips'' are real backchannels).
+  \item \textbf{Re-tuning pyannote's clustering:} the defaults were already best on dev; undercounting is not a clustering-threshold problem.
+  \item \textbf{Longer windows for MMS:} worse (cpWER \cpwerMmsAll\% $\rightarrow$ \cpwerMmsWordsAll\%); a CTC model without a language model gains nothing from context.
+\end{itemize}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Pipeline (79 test clips) & DER & DER as given & JER & cpWER & WER & WDER \\
+\midrule
+Baseline (community-1; Saaras / MMS) & \derBaseTest & \derAsgivenBaseTest & \jerBaseTest & \cpwerBaseTest & \werBaseTest & \wderBaseTest \\
+Best off-the-shelf (community-1; Saaras / IndicConformer) & \derBestTest & \derAsgivenBestTest & \jerBestTest & \cpwerBestTest & \werBestTest & \wderBestTest \\
+Improved (ours) & \textbf{\derImprTest} & \textbf{\derAsgivenImprTest} & \textbf{\jerImprTest} & \textbf{\cpwerImprTest} & \textbf{\werImprTest} & \wderImprTest \\
+\bottomrule
+\end{tabular}
+\caption{Baseline vs.\ improved. Clips with Saaras output use Saaras, the rest the open ASR. Per-video results: \texttt{results/tables/results\_per\_video.csv}.}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{figures/fig3_asr_models.png}\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{figures/fig6_diarizers_by_speakers.png}\end{subfigure}
+\caption{Left: ASR systems on the same 53 clips. Right: Sortformer vs.\ community-1 by number of speakers.}\label{fig:more}
+\end{figure}
+
+%=====================================================================
+\section{Multilingual and Indic-specific observations}
+\begin{itemize}
+  \item Code-mixing is everywhere (22{,}000+ English glosses); plain WER over-penalises valid spelling and script variants, which is why we also report CER (cf.\ transliteration-aware WER~\cite{twer}).
+  \item Dravidian languages (Tamil, Malayalam, Telugu) have the highest WER even when CER is moderate: long agglutinated words turn one wrong character into a wrong word.
+  \item Script confusion (Omnilingual) and missing languages (Whisper has no Odia) are failure modes that disappear with language-specific models; IndicConformer and Saaras both handle all 10 languages.
+  \item Language ID is hardest for Odia (confused with Assamese, Bengali, Gujarati) and for clips that start with English.
+\end{itemize}
+
+\section{Limitations}
+\begin{itemize}
+  \item Saaras covers 53 easier clips and the windowed Saaras run only 28 (API credit). Timing was verified by ear on 5 clips; no clip was fully re-labelled.
+  \item Some evaluation-side thresholds (offset fallback, language-ID fallback) were set after looking at all clips; DOVER-Lap's filter setting was left at its default.
+  \item IndicConformer ran with CTC decoding (its RNNT decoder failed with the installed runtime); Omnilingual's language-conditioned LLM models need a larger GPU than the 4\,GB used for most runs.
+  \item Full runs were done on a laptop RTX 3050; the Colab notebook reuses those raw outputs and recomputes all metrics (\texttt{RUN\_FULL=False}).
+\end{itemize}
+
+\begin{thebibliography}{99}\small
+\bibitem{pyannote} H.~Bredin et al., ``pyannote.audio: neural building blocks for speaker diarization,'' ICASSP 2020; pyannote community-1, 2025.
+\bibitem{sortformer} T.~Park et al., ``Sortformer: Seamless integration of speaker diarization and ASR by bridging timestamps and tokens,'' arXiv:2409.06656, 2024; NVIDIA Streaming Sortformer 4spk-v2, 2025.
+\bibitem{diarizen} BUT Speech@FIT, DiariZen (WavLM-based diarization), 2024--2025.
+\bibitem{indicdiarbench} S.~Fernandes and N.~Choudhary, ``Anuvani-Diarization: zero-shot speaker diarization and annotation conventions across 22 languages,'' arXiv:2610.20327, 2026 (IndicDiarBench).
+\bibitem{benchdiar} L.~Lanzend\"orfer et al., ``Benchmarking diarization models,'' arXiv:2509.26177, 2025.
+\bibitem{doverlap} D.~Raj et al., ``DOVER-Lap: a method for combining overlap-aware diarization outputs,'' IEEE SLT 2021, arXiv:2011.01997.
+\bibitem{whisper} A.~Radford et al., ``Robust speech recognition via large-scale weak supervision,'' 2022.
+\bibitem{mms} V.~Pratap et al., ``Scaling speech technology to 1,000+ languages,'' 2023.
+\bibitem{omnilingual} Meta AI, ``Omnilingual ASR: open-source multilingual speech recognition for 1600+ languages,'' arXiv:2511.09690, 2025.
+\bibitem{indicvoices} T.~Javed et al., ``IndicVoices: towards building an inclusive multilingual speech dataset for Indian languages,'' ACL Findings 2024, arXiv:2403.01926 (IndicConformer).
+\bibitem{cpwer} S.~Watanabe et al., ``CHiME-6 challenge,'' 2020 (cpWER); T.~von Neumann et al., MeetEval, 2023.
+\bibitem{wder} L.~El Shafey et al., ``Joint speech recognition and speaker diarization via sequence transduction,'' Interspeech 2019 (WDER).
+\bibitem{dicow} A.~Polok et al., ``DiCoW: diarization-conditioned Whisper for target speaker ASR,'' arXiv:2501.00114, 2025.
+\bibitem{twer} ``Code switched and code mixed speech recognition for Indic languages,'' arXiv:2203.16578, 2022.
+\end{thebibliography}
+\end{document}

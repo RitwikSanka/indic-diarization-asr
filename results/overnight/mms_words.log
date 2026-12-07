@@ -1,0 +1,100 @@
+Loading weights:   0%|          | 0/1096 [00:00<?, ?it/s]Loading weights:   8%|▊         | 88/1096 [00:00<00:01, 877.86it/s]Loading weights:  16%|█▌        | 176/1096 [00:00<00:01, 736.83it/s]Loading weights:  23%|██▎       | 252/1096 [00:00<00:01, 745.19it/s]Loading weights:  30%|██▉       | 328/1096 [00:00<00:01, 666.12it/s]Loading weights:  36%|███▌      | 396/1096 [00:00<00:01, 623.76it/s]Loading weights:  42%|████▏     | 460/1096 [00:00<00:01, 619.64it/s]Loading weights:  48%|████▊     | 526/1096 [00:00<00:00, 612.60it/s]Loading weights:  54%|█████▍    | 592/1096 [00:00<00:00, 572.02it/s]Loading weights:  60%|██████    | 658/1096 [00:01<00:00, 543.95it/s]Loading weights:  67%|██████▋   | 729/1096 [00:01<00:00, 587.65it/s]Loading weights:  72%|███████▏  | 789/1096 [00:01<00:00, 588.72it/s]Loading weights:  78%|███████▊  | 854/1096 [00:01<00:00, 600.03it/s]Loading weights:  84%|████████▍ | 918/1096 [00:01<00:00, 587.74it/s]Loading weights:  92%|█████████▏| 1012/1096 [00:01<00:00, 684.11it/s]Loading weights: 100%|██████████| 1096/1096 [00:01<00:00, 660.12it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+1LFl5JEipII_0_597: 32 windows
+86mMTUeDiR8_181_1079: 59 windows
+FDMf9ApmoNU_16_686: 48 windows
+GfFLEIAAumk_90_163: 3 windows
+IAm1rt-MYcA_4_558: 26 windows
+Md3p6RTanBg_315_426: 4 windows
+PEDfT9-Yf2o_0_469: 21 windows
+U_EHjxThUgc_181_289: 4 windows
+0esIFSOAcFs_0_913: 36 windows
+0p6cktLGIfY_12_930: 58 windows
+2T4pjueLrsk_677_1290: 49 windows
+2gGHQgj9yno_0_99: 8 windows
+6ZeRgvDHwcI_6_100: 18 windows
+8mvORuRHw2U_0_1197: 54 windows
+BGAAfht5dYw_0_612: 26 windows
+Cku_X_SL7qU_60_660: 37 windows
+G6qzg93FxwE_21_116: 4 windows
+GEc_sS2KWo8_96_290: 13 windows
+L7xRazDdtgw_19_83: 5 windows
+LK23jX9tgZM_59_221: 9 windows
+90uAd6xpTPo_16_408: 14 windows
+A_dohDOK6Ic_0_600: 26 windows
+ExGJodnzocM_212_527: 13 windows
+F2uXav-wriA_0_907: 38 windows
+HpYG46tGyYs_103_998: 36 windows
+Iare1Emeueg_16_69: 7 windows
+IfTL8SSN270_62_671: 25 windows
+MmtWBUK2DKE_0_310: 11 windows
+QuA_B6IZ6Ls_61_1863: 68 windows
+0SoItGfM_sY_7_88: 4 windows
+9_GMxc_JjyI_236_368: 5 windows
+BYLcUGNB_zM_20_1387: 49 windows
+J4-VpEkBzWw_0_600: 23 windows
+O4_aeGFzZ8A_0_335: 17 windows
+PRAzUz0GANs_223_283: 3 windows
+PVDfS7lcJHY_0_360: 13 windows
+Pjre5dpnKGA_0_330: 17 windows
+QhpjuNTZoA8_0_586: 22 windows
+6-726qTlYeg_102_162: 3 windows
+7L4gi7Ncc0s_90_148: 4 windows
+7k-xDqNjESc_73_981: 38 windows
+EmsKkNN2Me4_35_95: 3 windows
+Kdi-ECuOaKg_2_78: 6 windows
+LBIWBxQ5H1s_90_1020: 36 windows
+RWTmftezCwI_0_60: 3 windows
+0AEEA8NyVwY_11_609: 29 windows
+0VEwL9XZ0LY_261_557: 15 windows
+2iMXYxBTwbM_339_401: 3 windows
+83gP2vLH7UY_255_2005: 68 windows
+8o7jKmq6HsM_30_1770: 76 windows
+Ig6szCD8m20_46_106: 3 windows
+Iqhnt8ENm3U_27_88: 5 windows
+Jc5AVwg2cZM_153_214: 5 windows
+LctYmmr9-Vg_0_61: 8 windows
+LqQHdo7t5Ps_198_498: 11 windows
+PCUA2q2C-2A_45_107: 3 windows
+PSIzXy5-y2E_2_918: 50 windows
+T3I2T-cfhG4_160_210: 2 windows
+TrPnW5kLAyQ_93_513: 32 windows
+VKY0uuZ6Om8_575_935: 13 windows
+2HGP34TNvjg_84_194: 5 windows
+7YfsQPYY-W0_351_411: 3 windows
+8Ve4SWhlrrA_0_70: 4 windows
+B2ScTgeIIck_117_180: 3 windows
+Gq45evw6ytY_597_1464: 35 windows
+KAtdcDieQMw_57_599: 22 windows
+KPkRi3GM7fs_47_642: 22 windows
+OXUt5KnlUMo_91_181: 4 windows
+VHlIFsHPWbk_23_470: 18 windows
+4Qg2jWP6_T0_136_202: 4 windows
+6f6TLzlP8Wk_82_144: 4 windows
+8r2Nltl0W4o_259_320: 3 windows
+JSB1CeS4pP8_0_632: 26 windows
+NuhdqCEuIBo_197_540: 13 windows
+OxYCBQKZ3iY_0_1822: 116 windows
+RZUZyvRzi80_0_336: 12 windows
+13VBh0Z6QmE_0_904: 39 windows
+2LN6vb7EBn0_98_394: 13 windows
+37dND_0r6S8_60_222: 6 windows
+7WhVNRHbjIY_91_1089: 37 windows
+87Zbup3ohcw_106_445: 13 windows
+CO_8ppdzq9U_0_695: 31 windows
+HZv_WvIr6lE_21_105: 3 windows
+JBYGLQJwFDc_103_407: 19 windows
+Tlha36rSd5o_240_374: 7 windows
+VY_4x1scS-Y_13_121: 4 windows
+7c9ePKgqams_299_869: 21 windows
+8pkp-lpMJP0_326_926: 27 windows
+9Aw8kg8w5Xo_0_83: 4 windows
+ARCKJrGkITw_14_496: 18 windows
+ARZl7LT0UC0_73_130: 3 windows
+Bngfppo1QtA_28_927: 34 windows
+DPmew0didIM_191_512: 15 windows
+PQB3-4sZUeY_0_1132: 63 windows
+RL2fhIEEbZg_0_65: 3 windows
+RL2fhIEEbZg_66_1034: 36 windows
+SZ7ay4OjfAE_0_897: 39 windows
+TU3M6wSQV_g_99_171: 3 windows

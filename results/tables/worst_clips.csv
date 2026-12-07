@@ -1,0 +1,13 @@
+clip,language,n_speakers,spk_hyp,overlap_%,len_s,short_turns_%,DER_impr_corrected,cpWER_impr,asr_impr
+4Qg2jWP6_T0_136_202,Punjabi,3,2,23.616,66.0,54.386,0.631,0.908,saaras-v4-words
+Kdi-ECuOaKg_2_78,Malayalam,6,4,0.0,76.0,27.273,0.521,0.5,saaras-v4
+1LFl5JEipII_0_597,Bengali,5,5,10.065,597.0,34.211,0.424,0.785,routed-indicconformer
+Cku_X_SL7qU_60_660,Gujarati,3,3,10.224,600.0,44.571,0.348,0.671,routed-indicconformer
+PQB3-4sZUeY_0_1132,Telugu,4,4,10.695,1132.0,38.663,0.347,0.681,routed-indicconformer
+2gGHQgj9yno_0_99,Gujarati,4,2,7.976,99.0,38.235,0.345,0.382,saaras-v4
+8pkp-lpMJP0_326_926,Telugu,8,6,20.319,600.0,41.667,0.34,0.658,routed-indicconformer
+SZ7ay4OjfAE_0_897,Telugu,5,5,17.941,897.0,24.798,0.291,0.726,routed-indicconformer
+Jc5AVwg2cZM_153_214,Marathi,3,4,28.967,61.0,37.5,0.279,0.394,saaras-v4
+PVDfS7lcJHY_0_360,Kannada,6,6,11.27,360.0,46.701,0.242,0.682,routed-indicconformer
+86mMTUeDiR8_181_1079,Bengali,5,5,5.174,898.0,28.07,0.23,0.564,routed-indicconformer
+Iqhnt8ENm3U_27_88,Marathi,3,3,16.552,61.0,44.118,0.225,0.485,saaras-v4-words
